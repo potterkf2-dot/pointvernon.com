@@ -13,7 +13,7 @@
   const settingsButtons = document.querySelectorAll("[data-privacy-settings]");
   let consentChoice = readChoice();
   let bannerInvoker = null;
-  const guidePaths = new Set(["/accessibility/", "/accommodation/", "/artificial-reef/", "/beaches/", "/boat-ramps/", "/charles-polson-history/", "/coastal-wildlife/", "/dog-friendly-foreshore/", "/eli-creek-beach/", "/fishing/", "/food-coffee/", "/gables-point-beach/", "/gatakers-bay/", "/getting-around/", "/history/", "/local-help/", "/local-life/", "/map-access/", "/moving-buying/", "/parkrun/", "/parks-playgrounds/", "/parraweena-park/", "/point-vernon-beach/", "/property-checks/", "/the-gables-history/", "/things-to-do/", "/tides/", "/visiting/", "/walks/", "/whales/", "/whats-on/"]);
+  const guidePaths = new Set(["/accessibility/", "/accommodation/", "/artificial-reef/", "/beaches/", "/boat-ramps/", "/charles-polson-history/", "/coastal-wildlife/", "/dog-friendly-foreshore/", "/eli-creek-beach/", "/esa-park/", "/fishing/", "/five-ways/", "/food-coffee/", "/gables-point-beach/", "/gatakers-bay/", "/getting-around/", "/history/", "/local-help/", "/local-life/", "/map-access/", "/moving-buying/", "/parkrun/", "/parks-playgrounds/", "/parraweena-park/", "/point-vernon-beach/", "/property-checks/", "/the-gables-history/", "/things-to-do/", "/tides/", "/visiting/", "/walks/", "/whales/", "/whats-on/"]);
 
   function readChoice() {
     try {
@@ -154,11 +154,11 @@
     const value = String(path || "/");
     if (value === "/") return "home";
     if (value === "/things-to-do/") return "explore";
-    if (/^\/(beaches|eli-creek-beach|gatakers-bay|point-vernon-beach|gables-point-beach|walks|fishing|artificial-reef|tides|whales)\//.test(value)) return "coast";
-    if (/^\/(visiting|map-access|accessibility|accommodation|getting-around)\//.test(value)) return "visit";
+    if (/^\/(beaches|eli-creek-beach|gatakers-bay|point-vernon-beach|gables-point-beach|boat-ramps|coastal-wildlife|walks|fishing|artificial-reef|tides|whales)\//.test(value)) return "coast";
+    if (/^\/(visiting|esa-park|map-access|accessibility|accommodation|getting-around)\//.test(value)) return "visit";
     if (/^\/(moving-buying|property-checks)\//.test(value)) return "moving";
     if (/^\/(history|the-gables-history|charles-polson-history|parraweena-park)\//.test(value)) return "history";
-    if (/^\/(local-life|local-help|food-coffee|whats-on|parkrun|parks-playgrounds|dog-friendly-foreshore)\//.test(value)) return "local";
+    if (/^\/(local-life|local-help|five-ways|food-coffee|whats-on|parkrun|parks-playgrounds|dog-friendly-foreshore)\//.test(value)) return "local";
     return "site";
   }
 
