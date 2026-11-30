@@ -276,7 +276,7 @@ test("cross-tab opt-in loads once and reallow restores consent without another c
 });
 
 test("automatic page views include their content group in initial configuration", () => {
-  for (const [pathname, expectedGroup] of [["/", "home"], ["/walks/", "coast"], ["/visiting/", "visit"], ["/history/", "history"], ["/things-to-do/", "explore"]]) {
+  for (const [pathname, expectedGroup] of [["/", "home"], ["/walks/", "coast"], ["/boat-ramps/", "coast"], ["/coastal-wildlife/", "coast"], ["/esa-park/", "visit"], ["/five-ways/", "local"], ["/visiting/", "visit"], ["/history/", "history"], ["/things-to-do/", "explore"]]) {
     const page = createPage({savedChoice: "allow", pathname});
     assert.equal(page.configs()[0][2].content_group, expectedGroup, pathname + " page-view content group");
     assert.equal(page.configs()[0][2].send_page_view, true);
@@ -350,4 +350,15 @@ test("only contents links within the current page produce section events", () =>
   page.clickLink("/README.md");
   page.clickLink("https://example.com/gatakers-bay/");
   assert.equal(page.events().length, 1);
+});
+
+test("inline ESA Park and Five Ways links use their directory groups", () => {
+  const page = createPage({savedChoice: "allow"});
+  for (const [slug, group] of [["esa-park", "visit"], ["five-ways", "local"]]) {
+    page.clickLink("/" + slug + "/", {}, slug, ["article"]);
+    const event = page.events().at(-1);
+    assert.equal(event[1], "select_guide");
+    assert.equal(event[2].guide_slug, slug);
+    assert.equal(event[2].selected_content_group, group);
+  }
 });

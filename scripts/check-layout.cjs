@@ -12,7 +12,7 @@ const { chromium } = require('playwright');
 const docs = path.resolve(__dirname, '../docs');
 const output = path.resolve(process.env.PV_ARTIFACT_DIR || 'artifacts/layout');
 const widths = [320, 390, 600, 1280];
-const captures = new Set(['/', '/esa-park/', '/five-ways/', '/map-access/', '/contact/', '/charles-polson-history/']);
+const captures = new Set(['/', '/whats-on/', '/esa-park/', '/five-ways/', '/map-access/', '/contact/', '/charles-polson-history/']);
 const report = { started: new Date().toISOString(), widths, checks: [], errors: [], externalRequests: [] };
 const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.ico': 'image/x-icon', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
 let browser;
@@ -244,7 +244,7 @@ async function navigation(page, base, width) {
 
 async function search(page, base, home) {
   await visit(page, base, home ? '/' : '/guides/');
-  for (const [query, route] of [['ESA Park', '/esa-park/'], ['Five Ways', '/five-ways/']]) {
+  for (const [query, route] of [['ESA Park', '/esa-park/'], ['Five Ways', '/five-ways/'], ['school holidays', '/whats-on/']]) {
     await page.locator('#guide-search').fill(query);
     if (home) await page.getByRole('button', { name: 'Search guides', exact: true }).click();
     await page.waitForFunction(({ route, query }) => {

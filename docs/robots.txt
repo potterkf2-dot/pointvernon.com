@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+# Extend the managed no-training preference to the additional named crawlers.
+User-agent: DeepseekBot
+User-agent: xAI-Bot
+Disallow: /
+
 Sitemap: https://pointvernon.com/sitemap.xml
