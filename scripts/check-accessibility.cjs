@@ -144,12 +144,15 @@ async function interactiveStates() {
     await page.keyboard.press('Enter');
     await page.waitForURL(new URL(route, base).href);
   });
-  await scenario('/', 'all-guides-open', async () => {
-    const summary = page.locator('.footer-all-guides > summary');
-    await tabTo(summary);
-    await page.keyboard.press('Enter');
-    assert(await summary.evaluate(element => element.parentElement.open), 'All guides disclosure did not open');
-    await scan('/', 'all-guides-open');
+  await scenario('/', 'footer-guides', async () => {
+    const groups = page.locator('.pv-footer-topics nav');
+    assert.equal(await groups.count(), 4, 'Expected four visible guide groups');
+    for (const group of await groups.all()) {
+      const link = group.locator('a').first();
+      await tabTo(link);
+      assert(await link.evaluate(el => el === document.activeElement), 'Guide link did not receive keyboard focus');
+    }
+    await scan('/', 'footer-guides');
   });
   if (width === 390) for (const route of ['/esa-park/', '/map-access/']) await scenario(route, 'contents-open', async () => {
     const contents = page.locator('.in-page-toggle');
@@ -215,6 +218,7 @@ main().catch(error => report.errors.push({ error: error.stack })).finally(async 
   if (server) await new Promise(resolve => server.close(resolve));
   report.finished = new Date().toISOString();
   report.confirmedViolations = aggregate('violations');
+  for (const issue of report.confirmedViolations) console.log('Accessibility finding:', JSON.stringify(issue).slice(0,900));
   report.manualReviewItems = aggregate('incomplete');
   report.manualReviewNote = 'Incomplete results are inconclusive, not confirmed failures. Automation does not establish WCAG conformance; human review must also assess meaningful alternatives, reading order, screen-reader announcements, zoom and contrast over photographs.';
   report.passed = report.errors.length === 0 && report.confirmedViolations.length === 0 && report.keyboardChecks.every(item => item.passed) && report.scans.filter(item => item.state === 'page').length === (report.routes?.length || 0) * widths.length;
