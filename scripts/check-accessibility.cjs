@@ -218,7 +218,7 @@ main().catch(error => report.errors.push({ error: error.stack })).finally(async 
   if (server) await new Promise(resolve => server.close(resolve));
   report.finished = new Date().toISOString();
   report.confirmedViolations = aggregate('violations');
-  for (const issue of report.confirmedViolations) console.log('Accessibility finding:', JSON.stringify(issue).slice(0,900));
+  for (const issue of report.confirmedViolations) console.log('Accessibility finding:', JSON.stringify([issue.id,issue.examples]).slice(0,900));
   report.manualReviewItems = aggregate('incomplete');
   report.manualReviewNote = 'Incomplete results are inconclusive, not confirmed failures. Automation does not establish WCAG conformance; human review must also assess meaningful alternatives, reading order, screen-reader announcements, zoom and contrast over photographs.';
   report.passed = report.errors.length === 0 && report.confirmedViolations.length === 0 && report.keyboardChecks.every(item => item.passed) && report.scans.filter(item => item.state === 'page').length === (report.routes?.length || 0) * widths.length;
