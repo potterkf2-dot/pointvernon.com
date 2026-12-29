@@ -23,6 +23,7 @@ const path = require('node:path');
       return page.locator('body').innerText();
     };
     assert.match(await at('2026-12-29T21:00'), /New Year/);
+    assert.match(await at('2026-12-31T16:30'), /WetSide and the slides run 10 am–4 pm/);
     assert.doesNotMatch(await at('2027-01-01T00:00'), /New Year’s Eve/);
     assert.match(await at('2027-01-01T06:59'), /New Year’s Day parkrun/);
     assert.doesNotMatch(await at('2027-01-01T07:00'), /New Year’s Day parkrun/);

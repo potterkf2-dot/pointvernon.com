@@ -97,7 +97,7 @@ window.pointVernonEvents = (() => {
 
 window.pointVernonNotices = [
   {
-    end: '2026-12-31T16:00', text: 'On New Year’s Eve, WetSide and the slides run 10 am–4 pm. Aqua Ninja runs noon–4 pm.',
+    end: '2027-01-01T00:00', text: 'On New Year’s Eve, WetSide and the slides run 10 am–4 pm. Aqua Ninja runs noon–4 pm.',
     link: 'WetSide hours', source: 'https://www.frasercoast.qld.gov.au/Community/Sports-and-Recreation/WetSide-Water-Park'
   },
   {

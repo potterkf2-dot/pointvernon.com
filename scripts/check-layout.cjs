@@ -236,7 +236,7 @@ async function navigation(page, base, width) {
   }
   await nav.getByRole('link', { name: 'Find a guide', exact: true }).click();
   await page.waitForURL(new URL('/guides/', base).href);
-  assert(await page.getByRole('heading', { level: 1, name: 'Find your Point Vernon guide', exact: true }).isVisible());
+  assert(await page.getByRole('heading', { level: 1, name: 'Find a Point Vernon guide', exact: true }).isVisible());
 }
 
 async function search(page, base, home) {
