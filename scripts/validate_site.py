@@ -381,7 +381,12 @@ def main():
     if not ads_txt.is_file() or ads_txt.read_text(encoding="utf-8").strip() != "google.com, pub-1569993121551986, DIRECT, f08c47fec0942fa0":
         errors.append("ads.txt: expected the publisher's verified Google AdSense entry")
     public_suffixes = {".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".avif", ".webp", ".svg", ".ico", ".txt", ".xml", ".woff2"}
+    guide = ROOT / "assets/point-vernon-visitor-map.pdf"
+    if not guide.is_file() or not guide.read_bytes().startswith(b"%PDF-"):
+        errors.append("Missing or invalid printable Point Vernon map")
     for public_file in ROOT.rglob("*"):
+        if public_file == guide:
+            continue
         if public_file.is_file() and public_file.name not in {"CNAME", ".nojekyll"} and public_file.suffix.lower() not in public_suffixes:
             errors.append(f"Unexpected public file: {public_file.relative_to(ROOT)}")
     if (ROOT / "assets/css/style.css").stat().st_size >= 25000:
