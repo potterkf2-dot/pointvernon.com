@@ -35,7 +35,7 @@
         const expires = Date.parse(local(event.until || day, event.closes || to || '24:00'));
         if (now >= expires) continue;
         const date = event.until ? 'Until ' + dayLabel(event.until) : dayLabel(day);
-        const when = date + (from ? ' · ' + clock(from) + '–' + clock(to) : '');
+        const when = (event.until ? dayLabel(day) + ' – ' + dayLabel(event.until) : date) + (from ? ' · ' + clock(from) + '–' + clock(to) : '');
         return {...event, start, end, expires, date, when,
           order: Date.parse(local(day, from || '00:00'))};
       }
@@ -65,9 +65,9 @@
 
   const week = document.querySelector('[data-week-events]');
   const listings = document.querySelector('[data-events]');
-  const source = week || listings;
-  if (!source) return;
-  const fallback = [...source.childNodes];
+  if (!week && !listings) return;
+  const weeklyFallback = week && [...week.childNodes];
+  const fallback = listings && [...listings.childNodes];
   const lede = document.querySelector('[data-event-lede]');
   const regular = lede?.textContent;
   const buttons = document.querySelector('[data-event-buttons]');
@@ -89,14 +89,14 @@
         const row = make('li');
         row.append(link('/whats-on/#' + item.id, item.date + ' · ' + item.name));
         return row;
-      }), ...(near.length ? [] : fallback));
+      }), ...(near.length ? [] : weeklyFallback));
     }
     if (listings) {
       listings.replaceChildren(...(active.length ? active.map(card) : fallback));
       eventData.textContent = JSON.stringify({'@context': 'https://schema.org', '@graph': active.map(schema)});
       const featured = active.filter(item => !item.soldOut).slice(0, 2);
       lede.textContent = featured.length ? featured.map(item =>
-        item.lead || item.name + ' at ' + item.venue.split(',')[0] + ' · ' + item.when + '.'
+        item.lead || item.name + ' at ' + item.venue.split(',')[0] + ' · ' + (item.until ? item.date : item.when) + '.'
       ).join(' ') : regular;
       buttons.replaceChildren(...featured.map((item, i) =>
         link('#' + item.id, item.button || item.name, i ? 'button' : 'button button-primary')

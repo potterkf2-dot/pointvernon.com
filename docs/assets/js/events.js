@@ -8,12 +8,22 @@ window.pointVernonEvents = (() => {
   const council = 'https://www.frasercoast.qld.gov.au/Community/Events-Calendar/';
   return [
     {
-      id: 'new-year', name: 'New Year’s Eve market and fireworks',
-      dates: ['2026-12-31'], venue: 'Bill Fraser Park, Torquay',
-      details: 'The market is at Bill Fraser Park. Queensland’s public display list gives Torquay Pier as the fireworks site.',
+      id: 'summer-carnival', name: 'Hervey Bay Family Summer Carnival',
+      dates: ['2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03','2027-01-04',
+        '2027-01-05','2027-01-06','2027-01-07','2027-01-08','2027-01-09','2027-01-10','2027-01-11'],
+      times: [['17:30','21:00']], venue: 'Seafront Oval, Pialba',
+      details: 'Every night through 11 January. Entry is free. Pay separately for rides, games and food. An unlimited ride pass bought on the night costs $48 per person for that evening.',
+      source: 'https://www.facebook.com/events/4547830072199270/', link: 'Theme nights and ride offers',
+      lead: 'The family carnival at Seafront Oval runs nightly from 5.30 to 9 pm until 11 January.',
+      button: 'Family carnival'
+    },
+    {
+      id: 'new-year', name: 'New Year’s Eve market',
+      dates: ['2026-12-31'], times: [['14:00','20:00']], venue: 'Bill Fraser Park, Torquay',
+      details: 'Food vans, stalls and music. The organiser lists fireworks at 8 pm. Queensland’s schedule lists 8.30 pm at Torquay Pier. Arrive before 8 pm. The Esplanade closes from Tavistock Street to Fraser Street, 9 am–10 pm.',
       source: 'https://www.facebook.com/events/1848041162882264/', link: 'Torquay Beachside Markets',
       extra: 'https://www.data.qld.gov.au/dataset/fireworks', extraLink: 'Queensland fireworks schedule',
-      lead: 'Head to Torquay for the New Year’s Eve market at Bill Fraser Park and fireworks at the pier.',
+      lead: 'On New Year’s Eve, head to Torquay for the market and fireworks.',
       button: 'New Year’s Eve'
     },
     {
@@ -80,6 +90,10 @@ window.pointVernonNotices = [
   {
     end: '2026-12-31T16:00', text: 'On New Year’s Eve, WetSide and the slides run 10 am–4 pm. Aqua Ninja runs noon–4 pm.',
     link: 'WetSide hours', source: 'https://www.frasercoast.qld.gov.au/Community/Sports-and-Recreation/WetSide-Water-Park'
+  },
+  {
+    end: '2027-01-02T00:00', text: 'Hervey Bay Regional Gallery is closed on New Year’s Day.',
+    link: 'Gallery closures', source: 'https://www.frasercoast.qld.gov.au/About-Council/Stay-Informed/News/Festive-Season-Opening-Hours'
   },
   {
     end: '2027-01-04T09:00', text: 'Hervey Bay Library reopens on Monday 4 January.',
