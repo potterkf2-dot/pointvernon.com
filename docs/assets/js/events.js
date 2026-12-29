@@ -27,6 +27,15 @@ window.pointVernonEvents = (() => {
       button: 'New Year’s Eve'
     },
     {
+      id: 'new-year-parkrun', name: 'New Year’s Day parkrun',
+      dates: ['2027-01-01'], times: [['07:00']],
+      venue: 'Point Vernon Foreshore Reserve, opposite 138 Esplanade, Point Vernon',
+      details: 'Walk, jog or run 5 km on the foreshore. This Friday event is in addition to the usual Saturday parkrun.',
+      source: 'https://www.facebook.com/events/4667440263514752/', link: 'Holiday parkrun details',
+      lead: 'The New Year’s Day parkrun starts at 7 am opposite 138 Esplanade.',
+      button: 'New Year’s Day'
+    },
+    {
       id: 'kids-rave', name: 'Kids Rave', venue: 'Hervey Bay Neighbourhood Centre, 22 Charles Street, Pialba',
       dates: ['2027-01-04'], times: [['09:00','12:00']], soldOut: true,
       details: 'Family dance morning for ages 0–8. A parent or carer stays with each child.',

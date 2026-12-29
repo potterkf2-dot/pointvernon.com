@@ -24,6 +24,8 @@ const path = require('node:path');
     };
     assert.match(await at('2026-12-29T21:00'), /New Year/);
     assert.doesNotMatch(await at('2027-01-01T00:00'), /New Year’s Eve/);
+    assert.match(await at('2027-01-01T06:59'), /New Year’s Day parkrun/);
+    assert.doesNotMatch(await at('2027-01-01T07:00'), /New Year’s Day parkrun/);
     assert.doesNotMatch(await at('2027-01-04T12:00'), /Kids Rave/);
     assert.doesNotMatch(await at('2027-01-05T12:00'), /Paws and Claws/);
     assert.match(await at('2027-01-11T20:59'), /Family Summer Carnival/);

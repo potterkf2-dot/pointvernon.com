@@ -32,10 +32,10 @@
       for (const [from, to] of event.times || [[]]) {
         const start = from ? local(day, from) : day;
         const end = to ? local(day, to) : event.until;
-        const expires = Date.parse(local(event.until || day, event.closes || to || '24:00'));
+        const expires = Date.parse(local(event.until || day, event.closes || to || from || '24:00'));
         if (now >= expires) continue;
         const date = event.until ? 'Until ' + dayLabel(event.until) : dayLabel(day);
-        const when = (event.until ? dayLabel(day) + ' – ' + dayLabel(event.until) : date) + (from ? ' · ' + clock(from) + '–' + clock(to) : '');
+        const when = (event.until ? dayLabel(day) + ' – ' + dayLabel(event.until) : date) + (from ? ' · ' + clock(from) + (to ? '–' + clock(to) : '') : '');
         return {...event, start, end, expires, date, when,
           order: Date.parse(local(day, from || '00:00'))};
       }

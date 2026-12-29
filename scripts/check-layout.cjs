@@ -11,7 +11,7 @@ const { chromium } = require('playwright');
 
 const docs = path.resolve(__dirname, '../docs');
 const output = path.resolve(process.env.PV_ARTIFACT_DIR || 'artifacts/layout');
-const widths = [320, 390, 600, 1280];
+const widths = [320, 360, 390, 430, 600, 1280];
 const captures = new Set(['/', '/whats-on/', '/esa-park/', '/five-ways/', '/map-access/', '/contact/', '/charles-polson-history/']);
 const report = { started: new Date().toISOString(), widths, checks: [], errors: [], externalRequests: [] };
 const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'application/javascript', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.ico': 'image/x-icon', '.webp': 'image/webp', '.avif': 'image/avif', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' };
@@ -189,23 +189,20 @@ async function layout(page, base, route, width) {
   if (width <= 600) assert(data.h1.size <= 44.1, `Phone H1 is ${data.h1.size}px; maximum is 44px`);
   if (route === '/') {
     const hero = page.locator('.home-hero');
-    const mapLink = hero.getByRole('link', { name: 'Open local map', exact: true });
+    const mapLink = hero.getByRole('link', { name: 'Local map', exact: true });
     assert(await mapLink.isVisible(), 'The local map must be visible in the homepage hero');
     assert.equal(await mapLink.getAttribute('href'), '/map-access/');
-    assert.equal(await hero.getByRole('link').first().getAttribute('href'), '/map-access/', 'The map must be the first hero action');
-    const shortcuts = hero.getByRole('navigation', { name: 'Popular places' }).getByRole('link');
+    const tide = hero.getByRole('link', {name: 'Today’s tides at Urangan'});
+    assert(await tide.isVisible() && (await tide.getAttribute('href')).endsWith('#!/qld-urangan'));
+    assert(await hero.locator('[data-week-events] a').first().isVisible());
+    assert(await hero.locator('a[href="/gatakers-bay/"]').isVisible());
+    const shortcuts = page.getByRole('navigation', {name: 'Outings'}).getByRole('link');
     const targets = await shortcuts.evaluateAll(links => links.map(link => ({
-      href: link.getAttribute('href'),
-      height: link.getBoundingClientRect().height
+      href: link.getAttribute('href'), height: link.getBoundingClientRect().height
     })));
-    assert.deepEqual(targets.map(target => target.href), ['/gatakers-bay/', '/esa-park/', '/walks/']);
-    for (const target of targets) assert(target.height >= 43.9, `Homepage shortcut is only ${target.height}px: ${target.href}`);
-  }
-  if (route === '/' && width <= 600) {
-    const links = page.locator('[aria-labelledby="home-questions"] article > a');
-    assert.equal(await links.count(), 3, 'Expected the three visitor FAQ links');
-    data.faqLinks = await links.evaluateAll(links => links.map(link => ({ text: link.textContent.trim(), height: link.getBoundingClientRect().height })));
-    for (const link of data.faqLinks) assert(link.height >= 43.9, `FAQ target is only ${link.height}px: ${link.text}`);
+    assert.deepEqual(targets.map(item => item.href), ['/esa-park/', '/dog-friendly-foreshore/', '/boat-ramps/', '/walks/']);
+    for (const target of targets) assert(target.height >= 43.9, `Small outing link: ${target.href}`);
+    assert.match(await page.locator('.home-water-note').innerText(), /unpatrolled/);
   }
   await page.evaluate(() => window.scrollTo(0, 0));
   if ((width === 390 || width === 1280) && captures.has(route)) {
