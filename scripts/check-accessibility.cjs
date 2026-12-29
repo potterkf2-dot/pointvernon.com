@@ -145,12 +145,12 @@ async function interactiveStates() {
     await page.waitForURL(new URL(route, base).href);
   });
   await scenario('/', 'footer-guides', async () => {
-    const groups = page.locator('.pv-footer-topics nav');
-    assert.equal(await groups.count(), 4, 'Expected four visible guide groups');
-    for (const group of await groups.all()) {
-      const link = group.locator('a').first();
+    const links = page.getByRole('navigation', {name: 'Site links'}).getByRole('link');
+    const targets = await links.evaluateAll(nodes => nodes.map(link => link.pathname));
+    assert.deepEqual(targets, ['/guides/', '/map-access/', '/about/', '/accessibility/', '/contact/', '/photo-credits/', '/privacy/', '/terms/']);
+    for (const link of await links.all()) {
       await tabTo(link);
-      assert(await link.evaluate(el => el === document.activeElement), 'Guide link did not receive keyboard focus');
+      assert(await link.evaluate(el => el === document.activeElement), 'Footer link did not receive keyboard focus');
     }
     await scan('/', 'footer-guides');
   });
